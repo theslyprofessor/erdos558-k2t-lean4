@@ -4,16 +4,15 @@ Lean `4.36.0` + Mathlib formalization of a general-`(k, t)` upper bound for **Er
 
 `R_k(K_{2, t+1}) <= t * k^2 + k + 1` for all `k >= 2`, `t >= 1`.
 
-## What Is Genuinely New vs. Classical / Known Literature
+## Relation to Cited Literature and Scope
 
-### Genuinely New Result
+### Improvement Relative to the Cited General Upper Bound
 
-- **Unconditional `-1` sharpening of the 51-year-old general upper bound (`Erdos558.diagonal_K2t_ramsey_upper`)**:
-  For all `k >= 3` and `t >= 2` (excluding `(k, t) = (3, 2)`, where Kawane 2026 already determined the exact value `R_3(K_{2, 3}) = 20`), this work sharpens the long-standing Chung-Graham (1975) / Lazebnik-Mubayi (2002) / Taranchuk (2024) general upper bound
-  `R_k(K_{2, t+1}) <= t * k^2 + k + 2`
-  down to
+- **`-1` improvement over the Chung-Graham (1975) general upper bound (`Erdos558.diagonal_K2t_ramsey_upper`)**:
+  For all `k >= 2` and `t >= 1`, this development proves
   **`R_k(K_{2, t+1}) <= t * k^2 + k + 1`**.
-  This closes the `+2` vs. `+1` discrepancy between `t = 1` (`C_4`) and `t >= 2` across the entire infinite 2-parameter family `(k, t)` with `k >= 3, t >= 2`.
+  Relative to the general upper bound `R_k(K_{2, t+1}) <= t * k^2 + k + 2` for `t > 1` proved by Chung-Graham (1975) (and cited as the general upper bound in Lazebnik-Mubayi 2002 and Taranchuk 2024), this improves the uniform bound by 1 for every `t >= 2`, removing the `+2` vs. `+1` discrepancy between `t = 1` (`C_4`) and `t >= 2`.
+  Whether `t * k^2 + k + 1` or a stronger upper bound has previously appeared in the literature for other specific parameter pairs `(k, t)` with `k >= 3` and `t >= 2` (beyond the special cases cited below) is unknown and not claimed here. The Ramsey upper-bound proofs and the deficit identity at `N = t * k^2 + k` are first presented in this development.
 
 ### Honest Attribution of Classical & Prior Results
 
@@ -28,7 +27,7 @@ Lean `4.36.0` + Mathlib formalization of a general-`(k, t)` upper bound for **Er
 5. **Theorem 3 (`Erdos558.off_diagonal_K2t_ramsey_upper`) as a unified helper lemma**:
    `R(K_{2, t_1+1}, ..., K_{2, t_k+1}) <= k * (sum_{c=1}^k t_c) + k + 1` is proved here as a clean unified helper lemma that directly specializes to Theorem 4 (`t_c = t`). Note that for unequal `t_c`, a weighted Kovari-Sos-Turan (KST) argument gives a sharper leading term `(sum_{c=1}^k sqrt(t_c))^2` rather than `k * (sum t_c)`.
 6. **Theorem 5 (`Erdos558.slack_identity_at_next_threshold`)**:
-   Exact nonnegative degree-variance and common-neighbor deficit identity summing to `N * t * k` at the next open threshold `N = t*k^2 + k`.
+   Exact nonnegative per-vertex degree-variance excess and ordered-pair common-neighbor deficit identity summing to `N * t * k` for `k`-edge-colorings of `K_{t*k^2 + k}` with no monochromatic `K_{2, t+1}` (where the common-neighbor deficit sums over ordered pairs `(u, v)` of distinct vertices in each color, counting `(u, v)` and `(v, u)` separately). Here `N = t*k^2 + k` is the next smaller order below the upper bound of Theorem 4; it is an unresolved threshold only for parameter pairs `(k, t)` where `R_k(K_{2, t+1})` remains open (for instance, at `(k, t) = (3, 2)` this order is `21`, whereas Kawane 2026 proved `R_3(K_{2, 3}) = 20`).
 
 ## Verified Citations
 

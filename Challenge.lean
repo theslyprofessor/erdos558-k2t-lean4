@@ -11,9 +11,10 @@ For `k ≥ 2` and `t ≥ 1`, Chung and Graham (1975) proved:
 - `R_k(K_{2, t+1}) ≤ t k^2 + k + 2` for `t > 1` (still cited as the general upper bound in
   Taranchuk, arXiv:2411.14364, Nov 2024).
 
-Using a spectral-trace obstruction on `d`-regular graphs in which every distinct pair of vertices
-has exactly `t` common neighbors (generalizing the regular case of the Friendship Theorem from
-`t = 1` to all `t ≥ 1`), we prove:
+Using the classical spectral-trace obstruction on `d`-regular graphs in which every distinct
+pair of vertices has exactly `t` common neighbors (Ahrens-Szekeres 1969, Bose-Shrikhande 1970,
+Rudvalis 1971 Theorem 3.4; generalizing the regular case of the Friendship Theorem from `t = 1`
+to all `t ≥ 1`), we prove:
 1. `Erdos558.generalized_friendship_obstruction`: in any `d`-regular simple graph on `N ≥ 2`
    vertices where every distinct pair has `t ≥ 1` common neighbors, `d - t = s^2` for some
    `s : ℕ` with `s ∣ d` and `s ∣ t`.
@@ -22,9 +23,11 @@ has exactly `t` common neighbors (generalizing the regular case of the Friendshi
 3. `Erdos558.off_diagonal_K2t_ramsey_upper`: for all `k ≥ 2` and `t : Fin k → ℕ` with `t c ≥ 1`,
    `R(K_{2, t_1+1}, ..., K_{2, t_k+1}) ≤ k (∑ c, t c) + k + 1`.
 4. `Erdos558.diagonal_K2t_ramsey_upper`: for all `k ≥ 2` and `t ≥ 1`,
-   `R_k(K_{2, t+1}) ≤ t k^2 + k + 1`, strictly improving Chung-Graham (1975) for all `t ≥ 2`.
-5. `Erdos558.slack_identity_at_next_threshold`: exact nonnegative cherry-and-degree deficit
-   identity at the next open threshold `N = t k^2 + k`.
+   `R_k(K_{2, t+1}) ≤ t k^2 + k + 1`, improving the Chung-Graham (1975) general upper bound
+   `t k^2 + k + 2` by 1 for all `t ≥ 2`.
+5. `Erdos558.slack_identity_at_next_threshold`: exact nonnegative per-vertex degree-variance
+   excess and ordered-pair common-neighbor deficit identity summing to `N * t * k` at the next
+   smaller order `N = t k^2 + k`.
 -/
 
 open scoped BigOperators
@@ -81,18 +84,21 @@ public theorem off_diagonal_K2t_ramsey_upper
   sorry
 
 /-- Theorem 4 (Diagonal Multicolor `K_{2, t+1}` Ramsey Upper Bound, Erdos #558):
-For every `k ≥ 2` and `t ≥ 1`, `R_k(K_{2, t+1}) ≤ t k^2 + k + 1`, strictly improving the
-Chung-Graham (1975) upper bound `t k^2 + k + 2` for all `k ≥ 2` and `t ≥ 2`. -/
+For every `k ≥ 2` and `t ≥ 1`, `R_k(K_{2, t+1}) ≤ t k^2 + k + 1`, improving the
+Chung-Graham (1975) general upper bound `t k^2 + k + 2` by 1 for all `k ≥ 2` and `t ≥ 2`. -/
 public theorem diagonal_K2t_ramsey_upper
     {k t : ℕ} (hk : 2 ≤ k) (ht : 1 ≤ t)
     (χ : Sym2 (Fin (t * k ^ 2 + k + 1)) → Fin k) :
     ∃ c : Fin k, HasK2t (colorGraph χ c) (t + 1) := by
   sorry
 
-/-- Theorem 5 (Exact Nonnegative Deficit Identity at the Open Threshold `N = t k^2 + k`):
+/-- Theorem 5 (Exact Nonnegative Deficit Identity at the Next Smaller Order `N = t k^2 + k`):
 In any `k`-edge-coloring of `K_{t k^2 + k}` with no monochromatic `K_{2, t+1}`, both the
-per-vertex degree-variance excess and the per-pair common-neighbor deficit are nonnegative
-and sum to exactly `N * t * k`. -/
+per-vertex degree-variance excess and the common-neighbor deficit over ordered pairs of
+distinct vertices `(u, v)` in each color (counting `(u, v)` and `(v, u)` separately) are
+nonnegative and sum to exactly `N * t * k`. For parameters `(k, t)` where `R_k(K_{2, t+1})`
+remains unresolved, `N = t k^2 + k` is the next smaller order below the upper bound of
+Theorem 4. -/
 public theorem slack_identity_at_next_threshold
     {k t : ℕ} (hk : 2 ≤ k) (ht : 1 ≤ t)
     (χ : Sym2 (Fin (t * k ^ 2 + k)) → Fin k)
