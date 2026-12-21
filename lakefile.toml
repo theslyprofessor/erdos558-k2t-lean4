@@ -1,0 +1,19 @@
+name = "flagship_erdos_wave6"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

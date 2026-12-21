@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "erdos558-k2t-lean4: Lean 4 Proof of R_k(K_{2, t+1}) <= t*k^2 + k + 1 (Erdos Problem #558)"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/theslyprofessor/erdos558-k2t-lean4"
+authors:
+  - family-names: "Tiruviluamala"
+    given-names: "Nakul"
+    affiliation: "Southwestern College"
+    orcid: "https://orcid.org/0009-0006-0839-4667"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "Ramsey theory"
+  - "Erdos Problem 558"
+  - "complete bipartite graphs"
+  - "spectral graph theory"

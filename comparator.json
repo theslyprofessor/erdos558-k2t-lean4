@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos558.generalized_friendship_obstruction",
+    "Erdos558.coprime_regular_common_neighbor_impossible",
+    "Erdos558.off_diagonal_K2t_ramsey_upper",
+    "Erdos558.diagonal_K2t_ramsey_upper",
+    "Erdos558.slack_identity_at_next_threshold"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

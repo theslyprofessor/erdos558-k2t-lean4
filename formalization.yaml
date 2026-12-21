@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 proof of Erdos Problem #558: R_k(K_{2, t+1}) <= t*k^2 + k + 1"
+  description: "Lean 4.36.0 + Mathlib formalization proving R_k(K_{2, t+1}) <= t*k^2 + k + 1 for all k >= 2 and t >= 1, unconditionally sharpening the Chung-Graham (1975) / Lazebnik-Mubayi (2002) / Taranchuk (2024) general upper bound t*k^2 + k + 2 by 1 for all k >= 3 and t >= 2 (excluding (3,2) where Kawane 2026 proved R_3(K_{2,3}) = 20). Combines a Lean 4 formalization of the classical Ahrens-Szekeres (1969) / Bose-Shrikhande (1970) / Rudvalis (1971, Theorem 3.4) (v, k, lambda)-graph spectral integrality obstruction with cherry double-counting and degree-variance equality analysis."
+  authors:
+    - "Nakul Tiruviluamala"
+  license: "MIT"
+  responsible_maintainers:
+    - "Nakul Tiruviluamala"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C55"
+    - "05C50"
+    - "05D10"
+
+sources:
+  - title: "erdos558-k2t-lean4: Unconditional -1 Sharpening of the General Upper Bound for R_k(K_{2, t+1}) (Erdos Problem #558)"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/erdos558-k2t-lean4"
+    type: "other"
+    location: "https://github.com/theslyprofessor/erdos558-k2t-lean4"
+    relationship: "formalizes"
+    author_endorsement: "authored"
+    note: "Author ORCID 0009-0006-0839-4667. Formalizes the classical Ahrens-Szekeres/Bose-Shrikhande/Rudvalis spectral integrality obstruction, the coprime (t*k+1)-regularity impossibility, the unified off-diagonal helper lemma k*(sum t_c) + k + 1, the diagonal bound R_k(K_{2, t+1}) <= t*k^2 + k + 1, and the exact nonnegative deficit identity at N = t*k^2 + k."
+  - title: "Erdos Problem #558 (Multicolor Ramsey numbers for complete bipartite graphs R_k(K_{s, t}))"
+    authors:
+      - "Paul Erdos"
+      - "Fan R. K. Chung"
+      - "Ronald L. Graham"
+    id: "https://www.erdosproblems.com/558"
+    type: "other"
+    location: "https://www.erdosproblems.com/558"
+    relationship: "references"
+    note: "Problem statement on multicolor Ramsey numbers R_k(K_{s, t}); Chung-Graham (1975) proved R_k(K_{2, t+1}) <= t*k^2 + k + 2 for t > 1."
+
+status:
+  scope: "Proves all five compared theorems (Erdos558.generalized_friendship_obstruction, Erdos558.coprime_regular_common_neighbor_impossible, Erdos558.off_diagonal_K2t_ramsey_upper, Erdos558.diagonal_K2t_ramsey_upper, Erdos558.slack_identity_at_next_threshold) in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound] and zero sorry."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos558.generalized_friendship_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos558.coprime_regular_common_neighbor_impossible"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos558.off_diagonal_K2t_ramsey_upper"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos558.diagonal_K2t_ramsey_upper"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos558.slack_identity_at_next_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+  notes: "Not independently peer-reviewed."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "AI agents assisted with Lean 4 tactic proof engineering, literature audit, and Palomar repository packaging. The author (ORCID 0009-0006-0839-4667) directed the mathematical proof strategy, reviewed all definitions, citations, and theorem statements against Erdos Problem #558, and verified the final Lean 4 kernel build and axiom audit."
