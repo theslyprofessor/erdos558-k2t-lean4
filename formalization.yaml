@@ -25,7 +25,7 @@ sources:
     id: "https://github.com/theslyprofessor/erdos558-k2t-lean4"
     type: "original-proof"
     location: "Challenge.lean and Solution.lean"
-    relationship: "formalizes"
+    relationship: "other"
     author_endorsement: "participated"
     note: "Author ORCID 0009-0006-0839-4667. No earlier mathematical manuscript was used for these results; the coprime regularity impossibility (Erdos558.coprime_regular_common_neighbor_impossible), the off-diagonal helper upper bound (Erdos558.off_diagonal_K2t_ramsey_upper), the diagonal upper bound R_k(K_{2, t+1}) <= t*k^2 + k + 1 (Erdos558.diagonal_K2t_ramsey_upper), and the exact nonnegative degree-variance and ordered-pair common-neighbor deficit identity at N = t*k^2 + k (Erdos558.slack_identity_at_next_threshold) are first presented in this development."
   - title: "On a combinatorial generalization of 27 lines associated with a cubic surface"
